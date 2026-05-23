@@ -6,10 +6,32 @@ import 'react-native';
 import React from 'react';
 import App from '../App';
 
-// Note: import explicitly to use the types shipped with jest.
-import {it} from '@jest/globals';
+jest.mock('@react-native-async-storage/async-storage', () =>
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock')
+);
 
-// Note: test renderer must be required after react-native.
+jest.mock('react-native-vector-icons/Ionicons', () => 'Icon');
+
+jest.mock('@react-navigation/native', () => ({
+  NavigationContainer: ({ children }: any) => children,
+}));
+
+jest.mock('@react-navigation/native-stack', () => ({
+  createNativeStackNavigator: () => ({
+    Navigator: ({ children }: any) => children,
+    Screen: () => null,
+  }),
+}));
+
+jest.mock('@react-navigation/bottom-tabs', () => ({
+  createBottomTabNavigator: () => ({
+    Navigator: ({ children }: any) => children,
+    Screen: () => null,
+  }),
+}));
+
+import { it } from '@jest/globals';
+
 import renderer from 'react-test-renderer';
 
 it('renders correctly', () => {

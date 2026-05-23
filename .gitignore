@@ -64,3 +64,6 @@ yarn-error.log
 
 # testing
 /coverage
+
+# IDE / AI Configuration
+.claude/
